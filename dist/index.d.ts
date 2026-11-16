@@ -85,6 +85,7 @@ export declare const IconExternalLink: string;
 export declare const IconEye: string;
 export declare const IconFile: string;
 export declare const IconFilm: string;
+export declare const IconFilmstrip: string;
 export declare const IconFilter: string;
 export declare const IconFingerprint: string;
 export declare const IconFlag: string;
