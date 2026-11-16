@@ -124,6 +124,7 @@ export declare const IconLock: string;
 export declare const IconLogIn: string;
 export declare const IconLogOut: string;
 export declare const IconLogs: string;
+export declare const IconMailOpen: string;
 export declare const IconMail: string;
 export declare const IconMarker: string;
 export declare const IconMenuSmall: string;
