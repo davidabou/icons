@@ -108,6 +108,7 @@ export declare const IconHourglass: string;
 export declare const IconHtml: string;
 export declare const IconInbox: string;
 export declare const IconInfo: string;
+export declare const IconInspect: string;
 export declare const IconInstagram: string;
 export declare const IconItalic: string;
 export declare const IconKey: string;
