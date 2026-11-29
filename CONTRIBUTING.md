@@ -70,7 +70,7 @@ Values measured on the existing icons (`check`, `plus`, `search`, `picture`, `wa
 
 ### Small solid shapes (filled exception)
 
-A small inner shape may be filled when it is too small to be drawn as an outline: as a 2px outline, it would leave an empty area too small to read. Example: the liquid in `flask`. Fill it like the media controls: `fill="black"` **plus** a matching `stroke="black" stroke-width="2" stroke-linejoin="round"`. The rest of the icon stays an outline.
+A small inner shape may be filled when it is too small to be drawn as an outline: as a 2px outline, it would leave an empty area too small to read. Examples: the liquid in `flask`, the dot in `record`. Fill it like the media controls: `fill="black"` **plus** a matching `stroke="black" stroke-width="2" stroke-linejoin="round"`. The rest of the icon stays an outline.
 
 ### Forbidden
 

@@ -153,6 +153,7 @@ export declare const IconPrinter: string;
 export declare const IconQrCode: string;
 export declare const IconQuestion: string;
 export declare const IconQuote: string;
+export declare const IconRecord: string;
 export declare const IconRedo: string;
 export declare const IconRefresh: string;
 export declare const IconRemoveBackground: string;
