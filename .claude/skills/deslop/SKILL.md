@@ -3,11 +3,9 @@ name: deslop
 description: Remove AI-generated code slop and clean up code style
 ---
 
-<!-- From Cursor's deslop skill: https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md -->
-
 # Remove AI code slop
 
-Check the uncommitted changes and the unpushed commits on `master` (work happens directly on it), and remove the AI-generated slop they introduce.
+Check the diff against `master` (plus uncommitted changes) and remove AI-generated slop introduced in the branch. On `master` itself, check the uncommitted changes and the unpushed commits instead.
 
 ## Focus Areas
 
