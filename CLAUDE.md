@@ -20,7 +20,7 @@ Fork of [`@codexteam/icons`](https://github.com/codex-team/icons). Goal of this 
 ## Commands
 
 ```sh
-bun run generate   # regenerates index.ts, dist/icons, the Vue/React icons and showcase.png
+bun run generate   # regenerates index.ts, dist/icons, the Vue/React icons and showcase.png (it empties dist/: run `bun run build` before committing)
 bun run build      # generate + vite build (dist/index.mjs, index.d.ts)
 bun run site:dev   # website dev server (packages/site)
 bun run site:generate  # static build of the website
@@ -46,6 +46,6 @@ The rules for drawing and naming icons live in `CONTRIBUTING.md`, imported here:
 - The project's package manager is **Bun** (CI: `bun install && bun run build`). The root is a Bun workspace with `packages/vue`, `packages/react`, `packages/nuxt` and `packages/site` (a single `bun.lock` at the root; the site is private and never published or versioned).
 - **ESM only**: every package has `"type": "module"` and publishes a single ESM build (`exports` with `types` + `default`, so `require()` still works through Node's require(esm), `engines.node >=20.19.0`). Do not add back CJS or UMD builds.
 - **Synchronized versions**: `@davidabou/icons`, `@davidabou/icons-vue`, `@davidabou/icons-react` and `@davidabou/nuxt-icons` always share the same version, never edited by hand. Releases are made by the manual **Release** workflow (`.github/workflows/npm-publish.yml`, the file name registered for npm Trusted Publishing: do not rename it). Its `auto` bump (computed by `.github/scripts/release.ts`) reads the Conventional Commits since the last `vx.y.z` tag that touch the published packages (`src/`, `packages/{vue,react,nuxt}`, `package.json`: site commits never bump the version nor show in the notes) (`feat` → minor, `fix` → patch, `!`/`BREAKING CHANGE` → major; before 1.0 everything shifts down one level like npm's `^0.x` ranges: breaking → minor, `feat` and `fix` → patch). It runs lint, typecheck, build and tests, commits `chore: release x.y.z`, tags `vx.y.z`, publishes the four packages in that order (skipping the ones already on npm), then creates the GitHub Release with changelogithub (only `feat`, `fix`, `perf` and breaking changes are listed). Commit messages are therefore the changelog: write them for users. A breaking change in any package bumps all of them.
-- The generator sorts icons explicitly (code-point order, so `H1`…`H6` come first) so its output is identical on Windows and Linux. CI regenerates and commits the build on every PR.
+- The generator sorts icons explicitly (code-point order, so `H1`…`H6` come first) so its output is identical on Windows and Linux. CI (`build-icons.yml`) lints, type-checks, builds and tests every PR. On branches of this repository it commits the regenerated build and marks that commit with a `Build frontend` status (a push made with the workflow token runs no workflow); on forks it fails when the committed build is out of date.
 - devDependency versions are pinned by the root `bun.lock`. Keep TypeScript on the same major version at the root, in `packages/nuxt` and in `packages/site` (editors pick the root one), and check that `bun run build` still outputs only `dist/index.{mjs,d.ts}` after upgrading Vite or `vite-plugin-dts`.
 - Keep upstream compatibility: do not rename/remove existing icons (that would be a breaking change for `IconXxx` imports).
