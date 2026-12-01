@@ -11,7 +11,7 @@ Thanks for helping the set grow! The goal of this fork is more icons, each one *
 1. Fork the repository and install the dependencies with [Bun](https://bun.sh): `bun install`.
 2. Add your SVG to `src/icons/`, following the naming rules, the style guide and the checklist below.
 3. Run `bun run build` and check that the report prints `N of N icons were generated`.
-4. Commit the SVG with the regenerated files, and open a pull request.
+4. Commit the SVG with the regenerated files, and open a pull request. Give it a [Conventional Commits](https://www.conventionalcommits.org) title written for users, such as `feat: add the bookmark icon`: it becomes the commit message on `master` (pull requests are squashed) and the changelog entry. Mark a breaking change with `!`, as in `feat!: …`.
 
 Only `src/icons/*.svg` is edited by hand: `src/index.ts`, `dist/`, `packages/vue/src/icons.ts`, `packages/react/src/icons.ts` and `showcase.png` are generated from it.
 
