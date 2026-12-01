@@ -22,5 +22,5 @@ Closes #<!-- the icon request or issue number, if any -->
 - [ ] The icon follows the style guide in [CONTRIBUTING.md](https://github.com/davidabou/icons/blob/master/CONTRIBUTING.md): 24×24 canvas, paths within 5→19, `stroke="black"`, `stroke-width="2"`, round caps and joins, no fill (apart from the allowed exceptions).
 - [ ] The file name is in kebab-case and says what the icon represents, and no existing icon already covers it.
 - [ ] No existing icon is renamed or removed.
-- [ ] `bun run build` prints `N of N icons were generated` (CI regenerates and commits the build files anyway).
+- [ ] `bun run build` prints `N of N icons were generated` and the regenerated files are committed (CI checks it on pull requests from forks).
 - [ ] `bun run lint` passes.
