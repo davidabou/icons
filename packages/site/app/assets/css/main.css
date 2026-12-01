@@ -6,7 +6,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", monospace;
   --font-heading: var(--font-sans);
 
@@ -97,6 +97,8 @@
 
   body {
     @apply bg-background font-sans font-medium text-foreground antialiased;
+    /* Allo's Text design, even for large text */
+    font-optical-sizing: none;
   }
 
   button {

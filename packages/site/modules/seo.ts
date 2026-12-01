@@ -74,7 +74,7 @@ function ico(png: Buffer, size: number): Buffer {
 }
 
 const canvas = (width: number, height: number, content: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Fredoka"><rect width="${width}" height="${height}" fill="${COLORS.background}"/>${content}</svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Allo"><rect width="${width}" height="${height}" fill="${COLORS.background}"/>${content}</svg>`
 
 function homeImage(): string {
   const featured = [
@@ -104,7 +104,7 @@ function homeImage(): string {
 
 function iconImage(icon: Icon): string {
   const title = toTitle(icon.slug)
-  // Shrink long names so they fit in the 600px text column (Fredoka is about 0.55em per character)
+  // Shrink long names so they fit in the 600px text column (Allo is about 0.55em per character)
   const fontSize = Math.min(80, Math.floor(600 / (title.length * 0.56)))
 
   return canvas(1200, 630, [
@@ -118,23 +118,21 @@ function iconImage(icon: Icon): string {
 }
 
 /**
- * Fredoka TTF files (resvg needs TrueType; Google Fonts serves it to clients that do not ask for woff2),
- * saved to `dir`: resvg-js ignores fonts passed as buffers, only files work
+ * Allo Medium and SemiBold OTF files, from the GitHub release tag (resvg cannot read the woff2 files
+ * of the allo-font package), saved to `dir`: resvg-js ignores fonts passed as buffers, only files work
  */
 async function fetchFonts(dir: string): Promise<string[]> {
-  const css = await (await fetch('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600', { signal: AbortSignal.timeout(10_000) })).text()
-  const urls = [...css.matchAll(/url\((https:[^)]+\.ttf)\)/g)].flatMap(([, url]) => url ? [url] : [])
-
-  if (!urls.length) {
-    throw new Error('no TTF in the Google Fonts response')
-  }
-
   await mkdir(dir, { recursive: true })
 
-  return Promise.all(urls.map(async (url, index) => {
-    const file = join(dir, `fredoka-${index}.ttf`)
+  return Promise.all(['Medium', 'SemiBold'].map(async (weight) => {
+    const file = join(dir, `Allo-${weight}.otf`)
+    const response = await fetch(`https://raw.githubusercontent.com/joshpuckett/allo/v1.1.1/fonts/otf/Allo-${weight}.otf`, { signal: AbortSignal.timeout(10_000) })
 
-    await writeFile(file, Buffer.from(await (await fetch(url, { signal: AbortSignal.timeout(10_000) })).arrayBuffer()))
+    if (!response.ok) {
+      throw new Error(`Allo-${weight}.otf: HTTP ${response.status}`)
+    }
+
+    await writeFile(file, Buffer.from(await response.arrayBuffer()))
 
     return file
   }))
@@ -153,13 +151,13 @@ export default defineNuxtModule({
     nuxt.options.nitro.publicAssets = [...nuxt.options.nitro.publicAssets ?? [], { dir, maxAge: 60 * 60 * 24 }]
 
     const fonts = await fetchFonts(join(dir, '..', 'seo-fonts')).catch((error) => {
-      console.warn('[seo] Fredoka unavailable, the social images fall back to system fonts', error)
+      console.warn('[seo] Allo unavailable, the social images fall back to system fonts', error)
 
       return [] as string[]
     })
 
     const png = (svg: string, width?: number) => new Resvg(svg, {
-      font: { fontFiles: fonts, loadSystemFonts: !fonts.length, defaultFontFamily: 'Fredoka' },
+      font: { fontFiles: fonts, loadSystemFonts: !fonts.length, defaultFontFamily: 'Allo' },
       ...width ? { fitTo: { mode: 'width' as const, value: width } } : {}
     }).render().asPng()
 

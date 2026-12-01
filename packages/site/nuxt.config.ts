@@ -22,11 +22,11 @@ export default defineNuxtConfig({
   },
 
   /**
-   * Fredoka, self-hosted at build time by @nuxt/fonts
+   * Allo (the allo-font package, "friendly" build: roundness fixed at 50) and Geist Mono, self-hosted at build time by @nuxt/fonts
    */
   fonts: {
     families: [
-      { name: 'Fredoka', provider: 'google', weights: [500, 600, 700] },
+      { name: 'Allo', provider: 'npm', providerOptions: { npm: { package: 'allo-font', file: 'allo-friendly.css' } } },
       { name: 'Geist Mono', provider: 'google', weights: [500] }
     ]
   },
