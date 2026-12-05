@@ -149,6 +149,7 @@ export declare const IconPause: string;
 export declare const IconPercent: string;
 export declare const IconPhone: string;
 export declare const IconPicture: string;
+export declare const IconPieChart: string;
 export declare const IconPin: string;
 export declare const IconPlay: string;
 export declare const IconPlug: string;
