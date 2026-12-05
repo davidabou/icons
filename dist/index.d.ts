@@ -40,6 +40,7 @@ export declare const IconBriefcase: string;
 export declare const IconBroadcast: string;
 export declare const IconBug: string;
 export declare const IconCalendar: string;
+export declare const IconCamera: string;
 export declare const IconCart: string;
 export declare const IconChat: string;
 export declare const IconCheck: string;
