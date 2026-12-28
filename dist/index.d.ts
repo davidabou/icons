@@ -93,6 +93,7 @@ export declare const IconFilmstrip: string;
 export declare const IconFilter: string;
 export declare const IconFingerprint: string;
 export declare const IconFlag: string;
+export declare const IconFlame: string;
 export declare const IconFlask: string;
 export declare const IconFolderOpen: string;
 export declare const IconFolder: string;
