@@ -11,13 +11,18 @@ Thanks for helping the set grow! The goal of this fork is more icons, each one *
 1. Fork the repository and install the dependencies with [Bun](https://bun.sh): `bun install`.
 2. Add your SVG to `src/icons/`, following the naming rules, the style guide and the checklist below.
 3. Run `bun run build` and check that the report prints `N of N icons were generated`.
-4. Commit the SVG with the regenerated files, and open a pull request. Give it a [Conventional Commits](https://www.conventionalcommits.org) title written for users, such as `feat: add the bookmark icon`: it becomes the commit message on `master` (pull requests are squashed) and the changelog entry. Mark a breaking change with `!`, as in `feat!: …`.
+4. Commit the SVG alone, without the files the build regenerates, and open a pull request. Give it a [Conventional Commits](https://www.conventionalcommits.org) title written for users, such as `feat: add the bookmark icon`: it becomes the commit message on `master` (pull requests are squashed) and the changelog entry. Mark a breaking change with `!`, as in `feat!: …`.
 
-Only `src/icons/*.svg` is edited by hand: `src/index.ts`, `dist/`, `packages/vue/src/icons.ts`, `packages/react/src/icons.ts` and `showcase.png` are generated from it.
+Only `src/icons/*.svg` is edited by hand: `src/index.ts`, `dist/`, `packages/vue/src/icons.ts` and `packages/react/src/icons.ts` are generated from it. Leave them out of your pull request: they are rebuilt on `master` after each merge, so that two new icons never conflict. To discard them after a build:
+
+```sh
+git restore dist src/index.ts packages/vue/src/icons.ts packages/react/src/icons.ts
+git clean -fq dist
+```
 
 Existing icons are never renamed or removed: their `IconXxx` exports are used by apps and by Iconify (`codex` prefix).
 
-To preview your icon on the website, run `bun run site:dev`: it uses the icons of your working copy.
+To preview your icon on the website, run `bun run build`, then `bun run site:dev`: it uses the icons of your working copy.
 
 ## Naming
 
@@ -89,5 +94,5 @@ A small inner shape may be filled when it is too small to be drawn as an outline
    grep -L 'viewBox="0 0 24 24"' src/icons/*.svg          # should list nothing
    grep -oh 'stroke-width="[^"]*"' src/icons/*.svg | sort | uniq -c
    ```
-5. `bun run build`, then visually check the new icon in `showcase.png`, next to the existing ones (also check `dist/icons/Icon<Name>.svg` at 24px **and** 16px).
-6. Commit the source SVG **and** the regenerated files (`src/index.ts`, `packages/vue/src/icons.ts`, `packages/react/src/icons.ts`, `dist/`, `showcase.png`).
+5. `bun run build`, then visually check the new icon on the website (`bun run site:dev`), next to the existing ones (also check `dist/icons/Icon<Name>.svg` at 24px **and** 16px).
+6. Commit the source SVG **alone**, without the generated files (`src/index.ts`, `packages/vue/src/icons.ts`, `packages/react/src/icons.ts`, `dist/`).
