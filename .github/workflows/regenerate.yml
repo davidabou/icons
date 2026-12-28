@@ -1,0 +1,48 @@
+name: Regenerate build
+
+# Pull requests leave the generated files out, so that they never conflict with each other.
+# This workflow rebuilds and commits them on master, after each merge that can change them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - src/icons/**
+      - bin/generate.ts
+      - vite.config.ts
+      - bun.lock
+
+# One run at a time. A waiting run builds the latest master, so it covers all the merges before it.
+concurrency:
+  group: regenerate-build
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run build
+
+      # The pull keeps the push working when master moved during the build
+      - name: Commit the generated files
+        run: |
+          git add dist src/index.ts packages/vue/src/icons.ts packages/react/src/icons.ts
+          if git diff --cached --quiet; then
+            echo "The build is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: regenerate the build"
+          git pull --rebase origin master
+          git push origin HEAD:master
