@@ -1,5 +1,4 @@
 import { optimize, type XastElement, type XastRoot } from 'svgo'
-import { Resvg } from '@resvg/resvg-js'
 import path from 'node:path'
 import fs from 'node:fs'
 
@@ -45,27 +44,8 @@ class IconsGenerator {
   readonly OUTPUT_SRC_DIR = path.join(this.ROOT_DIR, 'src')
   readonly OUTPUT_ICONS_DIR = path.join(this.OUTPUT_DIST_DIR, 'icons')
   readonly OUTPUT_BUNDLE_FILE = path.join(this.OUTPUT_SRC_DIR, 'index.ts')
-  readonly OUTPUT_SHOWCASE_FILE = path.join(this.ROOT_DIR, 'showcase.png')
   readonly OUTPUT_VUE_FILE = path.join(this.ROOT_DIR, 'packages', 'vue', 'src', 'icons.ts')
   readonly OUTPUT_REACT_FILE = path.join(this.ROOT_DIR, 'packages', 'react', 'src', 'icons.ts')
-
-  /**
-   * Showcase image layout: white icons on a dark background, 2x scale
-   */
-  readonly SHOWCASE = {
-    columns: 11,
-    iconSize: 48,
-    step: 96,
-    paddingX: 218,
-    paddingY: 158,
-    background: '#17191F',
-    color: '#FFFFFF'
-  }
-
-  /**
-   * Optimized icons to be drawn on the showcase image
-   */
-  SHOWCASE_ICONS: Icon[] = []
 
   /**
    * Icons of the framework packages (packages/vue, packages/react)
@@ -87,7 +67,6 @@ class IconsGenerator {
     this.getSvgFiles()
     this.processSvgFiles()
 
-    this.renderShowcase()
     this.writeComponents('Vue', this.OUTPUT_VUE_FILE, attrs => attrs)
     this.writeComponents('React', this.OUTPUT_REACT_FILE, attrs => this.toReactAttributes(attrs))
 
@@ -171,11 +150,6 @@ class IconsGenerator {
        * Save optimized file to output directory
        */
       this.saveOptimizedSvg(icon)
-
-      /**
-       * Keep icon for the showcase image
-       */
-      this.SHOWCASE_ICONS.push(icon)
 
       /**
        * Add the icon's Vue and React components
@@ -262,39 +236,6 @@ class IconsGenerator {
    */
   saveOptimizedSvg({ name, svg }: Icon): void {
     fs.writeFileSync(path.join(this.OUTPUT_ICONS_DIR, `${name}.svg`), svg)
-  }
-
-  /**
-   * Render all icons as a grid to the showcase.png image
-   */
-  renderShowcase(): void {
-    console.log('🖼 Rendering the showcase.png image')
-
-    const { columns, iconSize, step, paddingX, paddingY, background, color } = this.SHOWCASE
-    const rows = Math.ceil(this.SHOWCASE_ICONS.length / columns)
-    const width = paddingX * 2 + step * (columns - 1) + iconSize
-    const height = paddingY * 2 + step * (rows - 1) + iconSize
-
-    /**
-     * Place each icon as a nested <svg> scaled to the cell size
-     */
-    const cells = this.SHOWCASE_ICONS.map(({ svg }, index) => {
-      const x = paddingX + step * (index % columns)
-      const y = paddingY + step * Math.floor(index / columns)
-
-      return svg.replace('<svg ', `<svg x="${x}" y="${y}" `)
-        .replace(/ width="[^"]*"/, ` width="${iconSize}"`)
-        .replace(/ height="[^"]*"/, ` height="${iconSize}"`)
-    })
-
-    const showcaseSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" color="${color}">`
-      + `<rect width="100%" height="100%" fill="${background}"/>`
-      + cells.join('')
-      + '</svg>'
-
-    const png = new Resvg(showcaseSvg).render().asPng()
-
-    fs.writeFileSync(this.OUTPUT_SHOWCASE_FILE, png)
   }
 
   /**
