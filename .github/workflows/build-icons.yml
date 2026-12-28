@@ -3,19 +3,27 @@ name: Run build
 on: [pull_request]
 
 permissions:
-  contents: write
-  statuses: write
+  contents: read
 
 jobs:
   lint:
     name: Build frontend
     runs-on: ubuntu-latest
     steps:
-      # Check out the PR branch itself (not the merge commit) so the build can be pushed back to it
+      # The merge commit (the PR merged into its base), with both parents to list the changes of the PR
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
+          fetch-depth: 2
+
+      # Two PRs that both contain them conflict as soon as one is merged: regenerate.yml commits them on master
+      - name: Check that the generated files are left out
+        run: |
+          files=$(git diff --name-only HEAD^1 HEAD -- dist src/index.ts packages/vue/src/icons.ts packages/react/src/icons.ts)
+          if [ -n "$files" ]; then
+            echo "$files"
+            echo "::error::Leave the generated files out of the pull request, they are rebuilt on master after the merge. See CONTRIBUTING.md."
+            exit 1
+          fi
 
       - name: Use Bun
         uses: oven-sh/setup-bun@v2
@@ -34,30 +42,3 @@ jobs:
 
       - name: Test the Vue and React packages
         run: bun run test
-
-      # A push made with the workflow token runs no workflow, so the pushed commit gets its check
-      # as a status. Forks cannot be pushed to: their build must be committed by hand.
-      - name: Commit the regenerated build
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        run: |
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Build is already up to date"
-            exit 0
-          fi
-          if [ "$SAME_REPO" != "true" ]; then
-            git diff --cached --stat
-            echo "::error::The build is out of date: run 'bun run build' and commit the regenerated files."
-            exit 1
-          fi
-          git config user.name "github-actions"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: regenerate the build"
-          git push
-          gh api "repos/${{ github.repository }}/statuses/$(git rev-parse HEAD)" \
-            -f state=success \
-            -f context="Build frontend" \
-            -f description="Build regenerated and checked" \
-            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

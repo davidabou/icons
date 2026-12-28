@@ -38,5 +38,6 @@ The user names a variant (or approves the single proposal). Moving on to somethi
 
 1. Copy the picked SVG to `src/icons/<name>.svg`.
 2. `bun run build`, and check that the report prints `N of N icons were generated`.
-3. Look at `showcase.png` and `dist/icons/Icon<Name>.svg`.
-4. Commit the source SVG with the regenerated files, one commit per icon: `feat: add the <name> icon` (a redraw: `feat: redraw the <name> icon`, or `fix(icons): …` when it corrects a style mistake). Ask before pushing.
+3. Look at `dist/icons/Icon<Name>.svg`, and render the final icon with `preview.ts` next to its neighbours.
+4. Discard the generated files (commands in `CONTRIBUTING.md`): they are rebuilt on `master` after each merge, and conflict with the other icon branches when committed.
+5. Commit the source SVG alone, one commit per icon: `feat: add the <name> icon` (a redraw: `feat: redraw the <name> icon`, or `fix(icons): …` when it corrects a style mistake). Ask before pushing.
