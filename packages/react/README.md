@@ -5,7 +5,7 @@
 
 The [`@davidabou/icons`](https://github.com/davidabou/icons) pack (an extended fork of CodeX Icons) as React components.
 
-[![CodeX Icons showcase](https://raw.githubusercontent.com/davidabou/icons/master/showcase.png)](https://icons.abou.dev)
+[![CodeX Icons Extended](https://icons.abou.dev/og.png)](https://icons.abou.dev)
 
 ## Features
 

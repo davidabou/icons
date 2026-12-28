@@ -8,7 +8,7 @@ A growing set of small, airy outline icons, for Vue, React, Nuxt or plain JavaSc
 
 **[Browse the icons on icons.abou.dev →](https://icons.abou.dev)**
 
-[![CodeX Icons showcase](showcase.png)](https://icons.abou.dev)
+[![CodeX Icons Extended](https://icons.abou.dev/og.png)](https://icons.abou.dev)
 
 ## Features
 
